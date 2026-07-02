@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Performance Dashboard</title>
+    <!-- Include ECharts from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <div class="header-content">
+                <h1>Server Monitor Dashboard</h1>
+                <div class="status-indicator">
+                    <span class="dot"></span>
+                    <span id="last-update">Live Data: Waiting...</span>
+                </div>
+            </div>
+            <div class="score-card">
+                <h2>Health Score</h2>
+                <div id="health-score" class="score-value">--</div>
+            </div>
+        </header>
+
+        <main class="grid-layout">
+            <!-- CPU Chart -->
+            <div class="glass-card chart-container">
+                <div class="card-header">
+                    <h3>CPU Usage</h3>
+                </div>
+                <div id="cpu-chart" class="chart"></div>
+            </div>
+
+            <!-- Memory Chart -->
+            <div class="glass-card chart-container">
+                <div class="card-header">
+                    <h3>Memory Consumption</h3>
+                </div>
+                <div id="mem-chart" class="chart"></div>
+            </div>
+
+            <!-- Network Chart -->
+            <div class="glass-card chart-container">
+                <div class="card-header">
+                    <h3>Network Traffic (eBPF)</h3>
+                </div>
+                <div id="net-chart" class="chart"></div>
+            </div>
+
+            <!-- System Load Chart -->
+            <div class="glass-card chart-container">
+                <div class="card-header">
+                    <h3>System Load & IO</h3>
+                </div>
+                <div id="load-chart" class="chart"></div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
